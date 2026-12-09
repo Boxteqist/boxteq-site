@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxteq</title>
+<meta name="claude:search" content="A minimal pinned-scroll website for a small, discreet Jersey consultancy that turns ideas into working products quickly. It opens on a large logo that shrinks into the header, then the screen stays still while the words change in place as you scroll, beside a turning black glass box lit from inside with orange, on charcoal, which gives way to a photo of the founder that fades in from black and back out, before the box returns for the contact scene. Covers how the team works, what it does, the founder and an email contact.">
+<meta name="description" content="We help ideas fly. A small specialist team in Jersey using AI to take ideas to working products in weeks.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1b1b1c">
+<link rel="canonical" href="https://boxteq.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boxteq.com/">
+<meta property="og:title" content="Boxteq">
+<meta property="og:description" content="We help ideas fly. A small specialist team using AI to take ideas to working products in weeks.">
+<meta property="og:image" content="https://boxteq.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE minimal, clean, sharp: a private office for founders, advisors and investors
+   IDEA the flight recorder: one orange box holds still in front of you while the story changes beside it
+   PICTURE the turning charcoal box with a faded orange glow, its angle set by how far you have scrolled
+   COLOUR charcoal ground, warm white ink, grey secondary, Daysium orange #F15A24 for the box and small markers
+   TYPE Inter Tight 200 to 300
+   LAYOUT one pinned screen: words left, box right, a column of small squares marking progress; on a phone the box sits above the words */
+:root{color-scheme:dark;--bg:#1b1b1c;--ink:#f1eee9;--soft:#9b9893;--faint:#6b6966;--line:#333233;--or:#F15A24}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:300 16.5px/1.65 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:200;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.track{height:calc(120vh + var(--n) * 170vh + 100vh);position:relative}
+.lw{position:relative;height:26px;width:calc(26px * 3000 / 840);flex:none}
+.lw .logo{position:absolute;left:0;top:0;transform-origin:0 0}
+.fade{transition:none}
+.hint{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:var(--faint);font-size:13.5px;letter-spacing:.02em;pointer-events:none}
+.hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--faint),transparent);margin:10px auto 0}
+.screen{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 76% 52%,#242425,transparent 70%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px max(6vw,16px)}
+.logo{height:26px;width:auto;display:block}
+.logo .w{fill:var(--ink)}
+.logo .d{fill:var(--or)}
+header a{font-size:14px;color:var(--soft);text-decoration:none}
+header a:hover{color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding:0 max(6vw,16px);max-width:1320px;width:100%;margin:0 auto}
+.scenes{position:relative;height:min(62vh,560px)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .1s,transform .8s cubic-bezier(.2,.7,.2,1) .1s,visibility 0s}
+.scene.off{transform:translateY(-18px)}
+.k{color:var(--or);font-size:15px;font-weight:400;margin-bottom:14px}
+.h1{font-size:clamp(44px,6.4vw,92px)}
+.big{font-size:clamp(64px,10vw,150px);letter-spacing:-.045em;line-height:.95}
+.big span{color:var(--or)}
+.h2{font-size:clamp(34px,4.2vw,60px)}
+.ln{display:block;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ln.in{opacity:1;transform:none}
+.h2 .ln+.ln{margin-top:.5em}
+.lede{margin-top:26px;font-size:clamp(18px,1.6vw,21px);font-weight:300;color:var(--soft);max-width:28em}
+.btn{display:inline-flex;align-self:flex-start;align-items:center;min-height:48px;margin-top:32px;padding:12px 26px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px;font-weight:400}
+.btn:hover{background:var(--ink);color:var(--bg)}
+a:focus-visible{outline:1px solid var(--or);outline-offset:4px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
+.svc div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.svc div:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+.svc h3{font-size:clamp(21px,2vw,27px);display:flex;gap:12px;align-items:baseline;line-height:1.15}
+.svc h3::before{content:"";width:7px;height:7px;background:var(--or);flex:none;transform:translateY(-3px)}
+.svc p{color:var(--soft);font-size:15px;margin-top:6px;padding-left:19px}
+.creds{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:30em}
+.creds li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:17px}
+.mail{display:inline-block;margin-top:28px;font-size:clamp(24px,2.6vw,34px);font-weight:200;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:4px;align-self:flex-start;overflow-wrap:anywhere}
+.boxcol{display:grid;place-items:center;height:100%}
+.stage{--s:clamp(120px,15vw,210px);width:calc(var(--s)*2);height:calc(var(--s)*2.2);position:relative;perspective:1100px;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;inset:-20% -30%;background:radial-gradient(closest-side,rgba(241,90,36,.16),rgba(241,90,36,.06) 45%,transparent 75%);pointer-events:none}
+.shadow{position:absolute;left:50%;bottom:7%;width:calc(var(--s)*1.5);height:calc(var(--s)*.26);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.25) 60%,transparent);filter:blur(10px)}
+.cube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:translateY(-8%) rotateX(-22deg) rotateY(-36deg)}
+.cube i{position:absolute;inset:0;backface-visibility:hidden;background-color:#2b2b2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.cube .f{background-image:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%,rgba(0,0,0,.18));transform:translateZ(calc(var(--s)/2))}
+.cube .b{background-color:#242427;transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube .r{background-color:#222225;background-image:linear-gradient(200deg,rgba(255,255,255,.04),rgba(0,0,0,.22));transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube .l{background-color:#303034;background-image:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.15));transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube .t{background-color:#3a3a3e;background-image:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube .u{background-color:#151517;transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes glow{from{background-position:0% 0%}to{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){.cube i{animation:none}}
+@keyframes turn{from{transform:translateY(-8%) rotateX(-22deg) rotateY(-36deg)}to{transform:translateY(-8%) rotateX(-22deg) rotateY(324deg)}}
+.cube{animation:none!important;transform:translateY(-8%) rotateX(var(--rx,-22deg)) rotateY(var(--ry,-36deg))}
+.boxcol{position:relative}
+.stage{transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.portrait{position:absolute;left:50%;top:50%;width:min(100%,560px);aspect-ratio:3/2;opacity:0;filter:brightness(0);transform:translate(-50%,-50%);transition:opacity 1.2s ease,filter 1.4s ease;pointer-events:none}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .portrait{opacity:1;filter:brightness(1);transition:opacity 1.6s ease .6s,filter 3.6s cubic-bezier(.4,0,.2,1) .6s}
+.stage{transition-delay:.7s}
+.nobox .stage{opacity:0;transform:scale(.85);transition-delay:0s}
+.dots{position:absolute;right:max(2.2vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.dots i{width:6px;height:6px;border:1px solid var(--faint);display:block;transition:background .3s,border-color .3s}
+.dots i.on{background:var(--or);border-color:var(--or)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(6vw,16px);color:var(--faint);font-size:13px}
+.hint{transition:opacity .4s}
+.past .hint{opacity:0}
+@media(max-width:760px){.portrait{width:min(100%,300px)}.boxcol{min-height:170px}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:4px}.boxcol{grid-row:1;height:auto}.stage{--s:72px;height:170px}.scenes{height:100%;min-height:360px}.scene{justify-content:center;padding:0 22px 12vh 0}.h2{font-size:clamp(26px,7.6vw,34px)}.big{font-size:clamp(56px,17vw,96px)}.svc{grid-template-columns:minmax(0,1fr)}.svc div:nth-child(n){padding:12px 0;border-left:0}.svc p{display:none}header a.top{display:none}.dots{right:8px}}
+@media(prefers-reduced-motion:reduce){.scene,.scene.on{transition:opacity .2s,visibility 0s;transform:none}.ln{transition:opacity .2s;transform:none}}
+</style>
+</head>
+<body>
+<div class="track" id="track" style="--n:11">
+  <div class="screen" id="screen">
+    <header>
+      <div class="lw"><svg class="logo" viewBox="640 720 3000 840" role="img" aria-label="Boxteq">
+    <rect class="d" x="3486" y="1193" width="143" height="143"/>
+    <path class="w" d="M1381.24,1335.82c-132.8,0-233.24-94.92-233.24-242.38c0-148.3,103.75-242.38,236.56-242.38s236.56,94.07,236.56,242.38C1621.12,1240.9,1514.87,1335.82,1381.24,1335.82z M1381.24,1232.43c61.42,0,120.36-45.76,120.36-138.98c0-94.07-57.27-138.98-118.7-138.98c-61.42,0-117.03,44.91-117.03,138.98C1265.86,1186.67,1318.98,1232.43,1381.24,1232.43z"/>
+    <path class="w" d="M1840.31,1182.43l-83.83,145.77h-124.51l150.23-235.6l-151.89-233.9h131.14l93.79,144.92l84.66-144.92h124.51l-151.07,233.9l152.72,235.6h-131.14L1840.31,1182.43z"/>
+    <path class="w" d="M2641.27,1335.82c-133.63,0-230.74-94.92-230.74-242.38c0-148.3,94.62-242.38,230.74-242.38c132.8,0,226.6,92.37,226.6,232.2c0,15.25-0.83,30.51-3.320,45.77h-336.16c5.81,69.49,52.29,108.48,110.39,108.48c49.8,0,77.19-25.42,92.13-56.79h125.33C2831.35,1267.18,2754.99,1335.82,2641.27,1335.82z M2529.22,1049.38h218.3c-1.66-61.86-49.8-100.85-109.56-100.85C2582.34,948.53,2538.35,984.97,2529.22,1049.38z"/>
+    <path class="w" d="M3395.67,1544.42V858.7h-117.03v61.02c-28.22-36.44-78.85-67.8-147.74-67.8c-118.7,0-214.15,96.61-214.150,240.68s95.45,242.38,211.66,242.38c69.72,0,122.01-33.9,150.23-71.19v316.1L3395.67,1544.42z M3156.62,1231.58c-59.76,0-121.18-48.3-121.18-138.98c0-90.68,61.42-137.29,121.18-137.29c60.6,0,122.02,47.46,122.02,138.14S3217.22,1231.58,3156.62,1231.58z"/>
+    <path class="w" d="M2272.67,1183.28V956.32l-117.03,35.47v190.64c0,107.63,58.93,145.77,146.91,145.77h73.04v-100h-53.95C2285.12,1228.19,2272.67,1214.63,2272.67,1183.28z"/>
+    <polygon class="w" points="2272.67,858.7 2272.67,742.59 2155.64,742.59 2155.64,858.7 2100.85,858.7 2100.85,956.15 2142.02,956.15 2155.64,956.15 2272.67,956.15 2273.2,956.15 2375.59,956.15 2375.59,858.7"/>
+    <path class="w" d="M980.26,1024.8c56.44-18.65,98.77-63.56,98.77-135.6c0-88.13-67.23-152.54-188.41-152.54H651.57v95.76h116.2h8.18h98.06c54.78,0,86.32,27.12,86.32,74.58c0,48.3-31.54,73.73-86.32,73.73H767.78V834.9l-116.2,35.22v458.07h249.83c120.36,0,190.91-66.1,190.91-160.17C1092.31,1098.53,1045.83,1036.67,980.26,1024.8z M884.81,1231.58H767.78v-159.32h114.55c56.44,0,92.13,30.51,92.13,81.36C974.45,1203.62,941.25,1231.58,884.81,1231.58z"/>
+  </svg></div>
+      <a class="top" href="mailto:hello@boxteq.com">hello@boxteq.com</a>
+    </header>
+    <div class="main">
+      <div class="scenes" id="scenes">
+        <section class="scene on">
+          <h1 class="h1">We help ideas fly.</h1>
+          <p class="lede">A small specialist team. We use AI to take ideas from your head to working products in weeks, so people can spend more time doing what technology can't: being human.</p>
+          <a class="btn" href="mailto:hello@boxteq.com">Start a conversation</a>
+        </section>
+        <section class="scene"><p class="k">How we work</p><h2 class="big">Talk<span>.</span></h2><p class="lede">Get the idea out of your head. Every conversation captured.</p></section>
+        <section class="scene"><p class="k">How we work</p><h2 class="big">Shape<span>.</span></h2><p class="lede">One clear plan. Everyone on the same page.</p></section>
+        <section class="scene"><p class="k">How we work</p><h2 class="big">Build<span>.</span></h2><p class="lede">A first version, fast. Seeing it beats talking about it.</p></section>
+        <section class="scene"><p class="k">How we work</p><h2 class="big">Iterate<span>.</span></h2><p class="lede">Ship, learn, improve. Short loops until it works for real people.</p></section>
+        <section class="scene"><p class="k">What we do</p>
+          <div class="svc">
+            <div><h3>Fractional leadership</h3><p>Senior product leadership, without the full-time hire.</p></div>
+            <div><h3>Mentoring</h3><p>Straight advice from people who have done it.</p></div>
+            <div><h3>Ideation</h3><p>From a spark to something worth building.</p></div>
+            <div><h3>Rapid iteration</h3><p>Ship, learn and improve in days, not months.</p></div>
+          </div>
+          <p class="lede">We do it with you, not for you.</p>
+        </section>
+        <section class="scene"><p class="k">Recently</p><h2 class="h2">A tax advisory firm's complex client questionnaire, rebuilt in under two weeks and far cheaper to run.</h2></section>
+        <section class="scene"><p class="k">Recently</p><h2 class="h2">A private F1 game for a family and friends, hosted by an AI agent that writes the banter and keeps the app running.</h2></section>
+        <section class="scene"><p class="k">Recently</p><h2 class="h2">Conversations with founders on stealth projects, talking ideas through until they're ready to build.</h2></section>
+        <section class="scene" data-steps><p class="k">By choice</p><h2 class="h2"><span class="ln">Interesting people.</span><span class="ln">Exciting projects.</span><span class="ln">A few at a time.</span></h2></section>
+        <section class="scene" data-photo data-steps><p class="k">Founder</p><h2 class="h2">Tim Huelin</h2>
+          <ul class="creds"><li class="ln">Founder CEO, Daysium</li><li class="ln">Director, board member, investor</li><li class="ln">Airline pilot, 22 years</li><li class="ln">Alumnus, Seth Godin's altMBA</li></ul>
+        </section>
+        <section class="scene"><p class="k">Contact</p><h2 class="h2">Got an idea that won't leave you alone?</h2><a class="mail" href="mailto:hello@boxteq.com">hello@boxteq.com</a></section>
+      </div>
+      <div class="boxcol" aria-hidden="true">
+        <div class="portrait"><img src="tim.jpg" alt="Tim Huelin" width="900" height="600"></div>
+        <div class="stage"><div class="shadow"></div><div class="cube" id="cube"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div></div>
+      </div>
+    </div>
+    <div class="foot"><span>© <span id="yr">2026</span> Boxteq Limited. Registered in Jersey, company number 132052.</span><span>No cookies. No tracking.</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+  </div>
+</div>
+<script>
+{
+  const track = document.getElementById('track'), scenes = [...document.querySelectorAll('.scene')], cube = document.getElementById('cube'), dots = document.getElementById('dots');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const n = scenes.length;
+  const w = scenes.map(x => x.hasAttribute('data-steps') ? 2.2 : 1), c = [0];
+  for (let i = 1; i < n; i++) c[i] = c[i - 1] + (w[i - 1] + w[i]) / 2;
+  const span = c[n - 1];
+  track.style.setProperty('--n', span);
+  const logo = document.querySelector('.logo'), hint = document.getElementById('hint');
+  const fades = [document.querySelector('.main'), dots, document.querySelector('.foot'), document.querySelector('header a.top')];
+  let L = null;
+  const measure = () => { logo.style.transform = 'none'; logo.style.height = ''; const r = logo.getBoundingClientRect(); const bw = Math.min(innerWidth * 0.72, 880), sc = bw / r.width; L = { h: r.height, sc, dx: (innerWidth - bw) / 2 - r.left, dy: innerHeight * 0.46 - (r.height * sc) / 2 - r.top }; };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  dots.innerHTML = scenes.map(() => '<i></i>').join('');
+  const marks = [...dots.children];
+  let cur = -1, want = false, t0 = performance.now();
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const show = i => {
+    if (i === cur) return;
+    scenes.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('off', j < i); s.toggleAttribute('inert', j !== i); });
+    marks.forEach((m, j) => m.classList.toggle('on', j === i));
+    const scr = document.getElementById('screen'), fi = scenes.findIndex(x => x.hasAttribute('data-photo'));
+    scr.classList.toggle('photo', i === fi);
+    scr.classList.toggle('nobox', i === fi);
+    cur = i;
+  };
+  let p = 0;
+  const read = () => {
+    want = false;
+    const r = track.getBoundingClientRect();
+    const y = -r.top, intro = innerHeight * 1.2, per = innerHeight * 1.7;
+    const q = Math.min(1, Math.max(0, y / intro)), e = ease(q);
+    if (!L) measure();
+    logo.style.transform = `translate(${(L.dx * (1 - e)).toFixed(1)}px, ${(L.dy * (1 - e)).toFixed(1)}px)`;
+    logo.style.height = (L.h * (1 + (L.sc - 1) * (1 - e))).toFixed(2) + 'px';
+    const vis = Math.min(1, Math.max(0, (q - 0.7) / 0.3));
+    fades.forEach(f => { if (f) { f.style.opacity = vis; f.style.pointerEvents = vis > 0.5 ? '' : 'none'; } });
+    hint.style.opacity = Math.max(0, 1 - q * 5);
+    const s2 = Math.max(0, y - intro);
+    const u = s2 / per;
+    p = Math.min(1, u / span);
+    let idx = 0;
+    while (idx < n - 1 && u > c[idx] + w[idx] / 2) idx++;
+    show(idx);
+    const sc = scenes[idx];
+    if (sc.hasAttribute('data-steps')) {
+      const f = u - c[idx], lines = sc.querySelectorAll('.ln');
+      lines.forEach((l, k) => l.classList.toggle('in', f >= -w[idx] / 2 + k * 0.3));
+    }
+  };
+  const spin = now => {
+    const drift = still ? 0 : (now - t0) / 1000 * 8;
+    cube.style.setProperty('--ry', (-36 + p * 540 + drift).toFixed(2) + 'deg');
+    cube.style.setProperty('--rx', (-22 + Math.sin(p * Math.PI * 2) * 8).toFixed(2) + 'deg');
+    if (!still) requestAnimationFrame(spin);
+  };
+  addEventListener('scroll', () => { if (!want) { want = true; requestAnimationFrame(() => { read(); if (still) spin(0); }); } }, { passive: true });
+  addEventListener('resize', () => { L = null; read(); });
+  read();
+  requestAnimationFrame(spin);
+}
+</script>
+</body>
+</html>
