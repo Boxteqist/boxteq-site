@@ -27,22 +27,24 @@
 /* VOICE minimal, clean, sharp: a private office for founders, advisors and investors
    IDEA the flight recorder: one orange box holds still in front of you while the story changes beside it
    PICTURE the turning charcoal box with a faded orange glow, its angle set by how far you have scrolled
-   COLOUR charcoal ground, warm white ink, grey secondary, Daysium orange #F15A24 for the box and small markers
+   COLOUR charcoal ground, warm white ink, grey secondary, orange #F15A24 (the same orange as Daysium) for the box and small markers
    TYPE Inter Tight 200 to 300
    LAYOUT one pinned screen: words left, box right, a column of small squares marking progress; on a phone the box sits above the words */
-:root{color-scheme:dark;--bg:#1b1b1c;--ink:#f1eee9;--soft:#9b9893;--faint:#6b6966;--line:#333233;--or:#F15A24}
+:root{color-scheme:dark;--bg:#1b1b1c;--ink:#f1eee9;--soft:#9b9893;--faint:#878480;--line:#333233;--or:#F15A24}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
 body{color:var(--ink);font:300 16.5px/1.65 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:200;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
-.track{height:calc(120vh + var(--n) * 170vh + 100vh);position:relative}
+.track{height:calc(90vh + var(--n) * 90vh + 100vh);position:relative}
 .lw{position:relative;height:26px;width:calc(26px * 3000 / 840);flex:none}
 .lw .logo{position:absolute;left:0;top:0;transform-origin:0 0}
 .fade{transition:none}
 .hint{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:var(--faint);font-size:13.5px;letter-spacing:.02em;pointer-events:none}
+.hint .tag{display:block;margin:0 auto 22px;padding:0 24px;color:var(--soft);font-size:clamp(18px,1.8vw,22px);font-weight:300;letter-spacing:0}
 .hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--faint),transparent);margin:10px auto 0}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .screen{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:radial-gradient(ellipse 50% 60% at 76% 52%,#242425,transparent 70%)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px max(6vw,16px)}
 .logo{height:26px;width:auto;display:block}
@@ -70,12 +72,12 @@ a:focus-visible{outline:1px solid var(--or);outline-offset:4px}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
 .svc div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
 .svc div:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
-.svc h3{font-size:clamp(21px,2vw,27px);display:flex;gap:12px;align-items:baseline;line-height:1.15}
+.svc h3{font-size:clamp(21px,2vw,27px);font-weight:300;display:flex;gap:12px;align-items:baseline;line-height:1.15}
 .svc h3::before{content:"";width:7px;height:7px;background:var(--or);flex:none;transform:translateY(-3px)}
 .svc p{color:var(--soft);font-size:15px;margin-top:6px;padding-left:19px}
 .creds{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:30em}
 .creds li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:17px}
-.mail{display:inline-block;margin-top:28px;font-size:clamp(24px,2.6vw,34px);font-weight:200;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:4px;align-self:flex-start;overflow-wrap:anywhere}
+.mail{display:inline-block;margin-top:28px;font-size:clamp(24px,2.6vw,34px);font-weight:300;text-decoration:none;border-bottom:1px solid var(--or);padding-bottom:4px;align-self:flex-start;overflow-wrap:anywhere}
 .boxcol{display:grid;place-items:center;height:100%}
 .stage{--s:clamp(120px,15vw,210px);width:calc(var(--s)*2);height:calc(var(--s)*2.2);position:relative;perspective:1100px;display:grid;place-items:center}
 .stage::before{content:"";position:absolute;inset:-20% -30%;background:radial-gradient(closest-side,rgba(241,90,36,.16),rgba(241,90,36,.06) 45%,transparent 75%);pointer-events:none}
@@ -105,7 +107,7 @@ a:focus-visible{outline:1px solid var(--or);outline-offset:4px}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(6vw,16px);color:var(--faint);font-size:13px}
 .hint{transition:opacity .4s}
 .past .hint{opacity:0}
-@media(max-width:760px){.portrait{width:min(100%,222px)}.scene[data-photo]{justify-content:flex-start;padding-top:26px}.creds li{padding:8px 0}.boxcol{min-height:170px}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:4px}.boxcol{grid-row:1;height:auto}.stage{--s:72px;height:170px}.scenes{height:100%;min-height:360px}.scene{justify-content:center;padding:0 22px 12vh 0}.h2{font-size:clamp(26px,7.6vw,34px)}.big{font-size:clamp(56px,17vw,96px)}.svc{grid-template-columns:minmax(0,1fr)}.svc div:nth-child(n){padding:12px 0;border-left:0}.svc p{display:none}header a.top{display:none}.dots{right:8px}}
+@media(max-width:760px){.portrait{width:min(100%,222px)}.scene[data-photo]{justify-content:flex-start;padding-top:26px}.creds li{padding:8px 0}.boxcol{min-height:170px}.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:4px}.boxcol{grid-row:1;height:auto}.stage{--s:72px;height:170px}.scenes{height:100%;min-height:360px}.scene{justify-content:center;padding:0 22px 12vh 0}.h2{font-size:clamp(26px,7.6vw,34px)}.big{font-size:clamp(56px,17vw,96px)}.svc{grid-template-columns:minmax(0,1fr)}.svc div:nth-child(n){padding:12px 0;border-left:0}.svc p{font-size:13.5px;margin-top:2px;line-height:1.5}header a.top{display:none}.dots{right:8px}}
 @media(prefers-reduced-motion:reduce){.scene,.scene.on{transition:opacity .2s,visibility 0s;transform:none}.ln{transition:opacity .2s;transform:none}}
 </style>
 </head>
@@ -162,7 +164,7 @@ a:focus-visible{outline:1px solid var(--or);outline-offset:4px}
     </div>
     <div class="foot"><span>© <span id="yr">2026</span> Boxteq Limited. Registered in Jersey, company number 132052.</span><span>No cookies. No tracking. <a href="privacy.html" style="color:inherit;margin-left:10px">Privacy</a></span></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
-    <div class="hint" id="hint" aria-hidden="true">Scroll<i></i></div>
+    <div class="hint" id="hint" aria-hidden="true"><span class="tag">We help ideas fly.</span>Scroll<i></i></div>
   </div>
 </div>
 <script>
@@ -196,7 +198,7 @@ a:focus-visible{outline:1px solid var(--or);outline-offset:4px}
   const read = () => {
     want = false;
     const r = track.getBoundingClientRect();
-    const y = -r.top, intro = innerHeight * 1.2, per = innerHeight * 1.7;
+    const y = -r.top, intro = innerHeight * 0.9, per = innerHeight * 0.9;
     const q = Math.min(1, Math.max(0, y / intro)), e = ease(q);
     if (!L) measure();
     logo.style.transform = `translate(${(L.dx * (1 - e)).toFixed(1)}px, ${(L.dy * (1 - e)).toFixed(1)}px)`;
